@@ -2,6 +2,7 @@ package es.safareyes.aquarium.servicios;
 
 import es.safareyes.aquarium.conversores.FamiliaMapper;
 import es.safareyes.aquarium.dtos.CrearFamiliaDTO;
+import es.safareyes.aquarium.dtos.EditarFamiliaDTO;
 import es.safareyes.aquarium.dtos.FamiliaDTO;
 import es.safareyes.aquarium.excepciones.ElementoNoEncontrado;
 import es.safareyes.aquarium.excepciones.ReglaNegocioException;
@@ -94,7 +95,6 @@ public class FamiliaService {
         Familia familia = repository.buscarFamiliaConTipoOrganismo(id)
                 .orElseThrow(()-> new ElementoNoEncontrado("La familia que estás intentando borrar no existe"));
 
-
         TipoOrganismo tipoOrganismo = tipoOrganismoRepository
                 .findById((short) 1).orElse(null);
 
@@ -106,8 +106,45 @@ public class FamiliaService {
             repository.save(familia);
         }
 
+    }
+
+
+
+
+    public void editarFamilia(Integer id, EditarFamiliaDTO dto){
+
+
+        Familia familia = repository.findById(id).orElseThrow(
+                ()-> new ElementoNoEncontrado("No existe la familia que quieres editar")
+        );
+
+        if(familia != null){
+
+            mapper.editarDatos(familia, dto);
+
+            //RELACIONES
+            TipoOrganismo tipoOrganismo = tipoOrganismoRepository
+                    .findById(dto.idOrganismo())
+                    .orElseThrow(()-> new ElementoNoEncontrado("El organismo buscado no existe"));
+
+            familia.setTipoOrganismo(tipoOrganismo);
+
+
+            repository.save(familia);
+
+        }
+
+
+
+
+
 
     }
+
+
+
+
+
 
 
 

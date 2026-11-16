@@ -2,6 +2,7 @@ package es.safareyes.aquarium.controladores;
 
 
 import es.safareyes.aquarium.dtos.CrearFamiliaDTO;
+import es.safareyes.aquarium.dtos.EditarFamiliaDTO;
 import es.safareyes.aquarium.dtos.FamiliaDTO;
 import es.safareyes.aquarium.servicios.FamiliaService;
 import jakarta.validation.Valid;
@@ -43,6 +44,15 @@ public class FamiliaController {
     @PatchMapping("/{id}")
     public void eliminarFamiliaLogico(@PathVariable Integer id){
         service.eliminarFamiliaLogico(id);
+    }
+
+
+    @PutMapping("/{id}")
+    public void editarFamilia(@PathVariable Integer id,
+            @Valid @RequestBody EditarFamiliaDTO dto){
+        service.editarFamilia(id, dto);
+
+
     }
 
 
