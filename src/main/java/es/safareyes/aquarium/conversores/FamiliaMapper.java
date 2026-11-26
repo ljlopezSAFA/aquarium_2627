@@ -11,17 +11,20 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 
 import java.util.*;
 
-@Mapper(componentModel = "spring",
+@Mapper(componentModel = "spring", uses = {TipoOrganismoMapper.class, EspecieMapper.class},
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface FamiliaMapper {
 
 
-    Familia toEntity(FamiliaDTO dto);
+//    Familia toEntity(FamiliaDTO dto);
 
     @Mapping(source = "orden", target = "ordenFamilia")
+    @Mapping(source = "especies", target = "especies")
+    @Mapping(source = "tipoOrganismo", target = "tipoOrganismo")
     FamiliaDTO toDTO(Familia entity);
 
-    List<Familia> toEntity(List<FamiliaDTO> dto);
+//    List<Familia> toEntity(List<FamiliaDTO> dto);
+
     List<FamiliaDTO> toDTO(List<Familia> entity);
 
 

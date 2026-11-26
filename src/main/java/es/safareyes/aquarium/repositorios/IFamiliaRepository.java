@@ -37,6 +37,14 @@ public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
     Optional<Familia> buscarFamiliaConTipoOrganismo(@Param("id") Integer id);
 
 
+
+    @Query("select f from Familia f  " +
+            "join fetch f.tipoOrganismo " +
+            "join fetch  f.especies " +
+            "where f.activa")
+    List<Familia> consultarTodasConDatosEspecieYOrganismo();
+
+
     List<Familia> findAllByActivaTrue();
 
 

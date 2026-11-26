@@ -28,7 +28,7 @@ public class FamiliaService {
 
 
     public List<FamiliaDTO> consultarTodas() {
-        return mapper.toDTO(repository.findAllByActivaTrue());
+        return mapper.toDTO(repository.consultarTodasConDatosEspecieYOrganismo());
     }
 
 

@@ -3,7 +3,6 @@ package es.safareyes.aquarium.security;
 import es.safareyes.aquarium.servicios.UsuarioAplicacionService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -45,9 +44,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/usuarios/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/especies/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/familias/**").hasAnyRole("ADMIN")
+                        .requestMatchers("/**").permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/especies/**").authenticated()
+//                        .requestMatchers(HttpMethod.GET, "/familias/**").hasAnyRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         new JWTFilter(jwtService, service),
