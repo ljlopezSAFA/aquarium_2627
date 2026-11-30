@@ -4,7 +4,6 @@ import es.safareyes.aquarium.modelos.catalogos.RolUsuario;
 import es.safareyes.aquarium.modelos.catalogos.UnidadTemperatura;
 import es.safareyes.aquarium.modelos.catalogos.UnidadVolumen;
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,6 +11,8 @@ import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuario")
