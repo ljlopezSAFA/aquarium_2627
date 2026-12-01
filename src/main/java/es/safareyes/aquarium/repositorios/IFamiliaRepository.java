@@ -22,10 +22,11 @@ public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
     List<EspeciesPorFamilia> buscarNumeroEspeciesPorFamilia();
 
 
-    @Query(nativeQuery = true, value = "select * from familia f  where \n" +
-            "( :nombre  is null or nombre = :nombre )\n" +
+    @Query(value = "select f from Familia f join fetch  f.tipoOrganismo " +
+            "where \n" +
+            "( :nombre  is null or f.nombre = :nombre )\n" +
             "and \n" +
-            "( :orden is null or orden  = :orden )")
+            "( :orden is null or f.orden  = :orden )")
     List<Familia> filtrarFamilias(String nombre, String orden);
 
 
@@ -37,7 +38,10 @@ public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
     Optional<Familia> buscarFamiliaConTipoOrganismo(@Param("id") Integer id);
 
 
-    List<Familia> findAllByActivaTrue();
+    @Query("select f from Familia f" +
+            " join fetch f.tipoOrganismo" +
+            " where f.activa")
+    List<Familia> buscarActivasConTipoOrganismo();
 
 
 
