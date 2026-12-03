@@ -8,10 +8,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
 import java.util.*;
 
 @Repository
-public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
+public interface IFamiliaRepository extends JpaRepository<Familia, Integer> {
 
     Boolean existsByNombreIgnoreCase(String nombre);
 
@@ -22,14 +23,19 @@ public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
     List<EspeciesPorFamilia> buscarNumeroEspeciesPorFamilia();
 
 
-    @Query(value = "select f from Familia f join fetch  f.tipoOrganismo " +
-            "where \n" +
-            "( :nombre  is null or f.nombre = :nombre )\n" +
-            "and \n" +
-            "( :orden is null or f.orden  = :orden )")
-    List<Familia> filtrarFamilias(String nombre, String orden);
-
-
+    @Query("""
+           select f from Familia f
+           join fetch f.tipoOrganismo
+           where (cast(:nombre as string) is null
+                  or lower(f.nombre) like lower(concat('%', cast(:nombre as string), '%')))
+             and (cast(:orden as string) is null
+                  or lower(f.orden) like lower(concat('%', cast(:orden as string), '%')))
+             and (:organismo is null or f.tipoOrganismo.id = :organismo)
+           order by f.nombre
+           """)
+    List<Familia> filtrar(@Param("nombre") String nombre,
+                          @Param("orden") String orden,
+                          @Param("organismo") Integer organismo);
 
 
     @Query("select f from Familia f" +
@@ -42,13 +48,6 @@ public interface IFamiliaRepository extends JpaRepository<Familia,Integer> {
             " join fetch f.tipoOrganismo" +
             " where f.activa")
     List<Familia> buscarActivasConTipoOrganismo();
-
-
-
-
-
-
-
 
 
 }

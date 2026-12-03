@@ -2,7 +2,6 @@ package es.safareyes.aquarium.servicios;
 
 import es.safareyes.aquarium.conversores.TipoOrganismoMapper;
 import es.safareyes.aquarium.dtos.TipoOrganismoDTO;
-import es.safareyes.aquarium.modelos.catalogos.TipoOrganismo;
 import es.safareyes.aquarium.repositorios.ITipoOrganismoRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

@@ -25,8 +25,9 @@ public class FamiliaController {
 
     @GetMapping("/filtrar")
     public List<FamiliaDTO> filtrarFamilias(@RequestParam(required = false) String nombre,
-                                            @RequestParam(required = false) String orden){
-        return service.filtrar(nombre, orden);
+                                            @RequestParam(required = false) String orden,
+                                            @RequestParam(required = false) Integer organismo){
+        return service.filtrar(nombre, orden, organismo);
     }
 
     @PostMapping("/crear")

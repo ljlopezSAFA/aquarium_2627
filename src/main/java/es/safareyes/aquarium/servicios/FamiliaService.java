@@ -32,8 +32,8 @@ public class FamiliaService {
     }
 
 
-    public List<FamiliaDTO> filtrar(String nombre, String orden) {
-        return mapper.toDTO(repository.filtrarFamilias(nombre,orden));
+    public List<FamiliaDTO> filtrar(String nombre, String orden, Integer organismo) {
+        return mapper.toDTO(repository.filtrar(nombre,orden, organismo));
     }
 
 

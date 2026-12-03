@@ -14,7 +14,6 @@ import java.util.List;
 @AllArgsConstructor
 public class TipoOrganismoController{
 
-
     private TipoOrganismoService service;
 
     @GetMapping
