@@ -7,7 +7,6 @@ import es.safareyes.aquarium.dtos.TokenDTO;
 import es.safareyes.aquarium.dtos.UsuarioDTO;
 import es.safareyes.aquarium.excepciones.ReglaNegocioException;
 import es.safareyes.aquarium.modelos.Rol;
-import es.safareyes.aquarium.modelos.Usuario;
 import es.safareyes.aquarium.modelos.UsuarioAplicacion;
 import es.safareyes.aquarium.repositorios.IUsuarioAplicacionRepository;
 import es.safareyes.aquarium.seguridad.JWTService;
@@ -35,10 +34,9 @@ public class UsuarioAplicacionService implements UserDetailsService {
     }
 
 
+    public void registrarUsuario(UsuarioDTO dto) {
 
-    public void registrarUsuario(UsuarioDTO dto){
-
-        if(repository.existsByEmailEqualsIgnoreCase(dto.email())){
+        if (repository.existsByEmailEqualsIgnoreCase(dto.email())) {
             throw new ReglaNegocioException("Ya hay un usuario con ese email");
         }
 
@@ -53,36 +51,28 @@ public class UsuarioAplicacionService implements UserDetailsService {
     }
 
 
-    public TokenDTO login(LoginDTO dto){
+    public TokenDTO login(LoginDTO dto) {
 
         UsuarioAplicacion usuario = repository
                 .findUsuarioAplicacionByEmail(dto.email());
 
-        if(usuario != null){
+        if (usuario != null) {
 
             //Comprobar que las constraseñas coinciden
-            if(passwordEncoder.matches(dto.password(), usuario.getPassword())){
-                String token = jwtService.generar(usuario);
+            if (passwordEncoder.matches(dto.password(), usuario.getPassword())) {
 
+                String token = jwtService.generar(usuario);
                 return new TokenDTO(token);
 
-            }else{
+            } else {
+
                 return new TokenDTO("Las constraseñas no coinciden");
             }
 
         }
-
         return new TokenDTO("No se ha podido generar el Token");
 
     }
-
-
-
-
-
-
-
-
 
 
 }

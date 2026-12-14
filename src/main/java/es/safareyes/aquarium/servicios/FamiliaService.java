@@ -63,6 +63,7 @@ public class FamiliaService {
                 .orElseThrow(()-> new ElementoNoEncontrado("El organismo buscado no existe"));
 
         familia.setTipoOrganismo(tipoOrganismo);
+        familia.setActiva(true);
         familia.setEspecies(new ArrayList<>());
         repository.save(familia);
 
