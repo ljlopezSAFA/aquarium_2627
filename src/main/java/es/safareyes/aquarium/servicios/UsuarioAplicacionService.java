@@ -5,6 +5,7 @@ import es.safareyes.aquarium.conversores.UsuarioMapper;
 import es.safareyes.aquarium.dtos.LoginDTO;
 import es.safareyes.aquarium.dtos.TokenDTO;
 import es.safareyes.aquarium.dtos.UsuarioDTO;
+import es.safareyes.aquarium.dtos.UsuarioDatosDTO;
 import es.safareyes.aquarium.excepciones.ReglaNegocioException;
 import es.safareyes.aquarium.modelos.Rol;
 import es.safareyes.aquarium.modelos.UsuarioAplicacion;
@@ -15,9 +16,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Service
 @AllArgsConstructor
@@ -30,6 +33,10 @@ public class UsuarioAplicacionService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return repository.findUsuarioAplicacionByEmail(username);
+    }
+
+    public UsuarioAplicacion loadByUsername(String username){
         return repository.findUsuarioAplicacionByEmail(username);
     }
 
@@ -73,6 +80,18 @@ public class UsuarioAplicacionService implements UserDetailsService {
         return new TokenDTO("No se ha podido generar el Token");
 
     }
+
+
+    public UsuarioDatosDTO loadUserByToken(String authHeader) {
+        Jwt token = jwtService.validar(authHeader.substring("Bearer ".length()));
+        UsuarioAplicacion usuario = loadByUsername(Objects.requireNonNull(token.getSubject()));
+        return mapper.toDTO(usuario);
+
+    }
+
+
+
+
 
 
 }

@@ -52,7 +52,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/usuario/**").permitAll()
                         .requestMatchers("/organismos/**").permitAll()
-                        .requestMatchers("/familias/**").permitAll()
+                        .requestMatchers("/familias/**").hasAuthority("USUARIOS")
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         new JwtAuthenticationFilter(jwtService, usuarioDetailsService),

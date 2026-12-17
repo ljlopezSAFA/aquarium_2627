@@ -4,13 +4,11 @@ package es.safareyes.aquarium.controladores;
 import es.safareyes.aquarium.dtos.LoginDTO;
 import es.safareyes.aquarium.dtos.TokenDTO;
 import es.safareyes.aquarium.dtos.UsuarioDTO;
+import es.safareyes.aquarium.dtos.UsuarioDatosDTO;
 import es.safareyes.aquarium.servicios.UsuarioAplicacionService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/usuario")
@@ -28,6 +26,13 @@ public class UsuarioController {
     public TokenDTO login(@Valid @RequestBody LoginDTO dto){
         return service.login(dto);
     }
+
+    @GetMapping("/me")
+    public UsuarioDatosDTO getDatos(@RequestHeader("Authorization") String authHeader){
+      return service.loadUserByToken(authHeader);
+    }
+
+
 
 
 

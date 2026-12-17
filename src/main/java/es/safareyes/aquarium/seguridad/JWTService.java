@@ -2,6 +2,7 @@ package es.safareyes.aquarium.seguridad;
 
 import es.safareyes.aquarium.modelos.UsuarioAplicacion;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.*;
 import org.springframework.stereotype.Service;
